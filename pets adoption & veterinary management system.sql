@@ -1,10 +1,17 @@
+#pets adoption & veterinary database management project
+
 create database pet_adoption;
 use pet_adoption;
 
+#breeds in the pet adoption center
+ 
 create table breeds(
 breed_id int primary key not null auto_increment,
 breed_name varchar(30),
-breed_type varchar(20));
+breed_type varchar(20)
+ );
+
+#Table for pets detail 
 
 create table pets(
 pet_id int primary key not null auto_increment,
@@ -17,12 +24,16 @@ adoption_status varchar(50),
 foreign key (breed_id) references breeds(breed_id)
 );
 
+#Table for adopters detail 
+
 create table adopters(
 adopter_id int primary key not null auto_increment,
 adopter_name varchar(100),
 adopter_contact varchar(50),
 adopter_address varchar(250),
 adopter_date date);
+
+#Table for veterinars detail 
 
 create table vets(
 vet_id int primary key not null auto_increment,
@@ -31,6 +42,8 @@ specialization varchar(100),
 vet_phone varchar(20),
 vet_Email varchar(200)
 );
+
+#Table for health records
 
 create table health_records(
 record_id int primary key not null auto_increment,
@@ -43,6 +56,8 @@ foreign key (pet_id) references pets(pet_id),
 foreign key (vet_id) references vets(vet_id)
 ); 
 
+#Table for adoption requests
+
 create table adoption_request(
 request_id int primary key not null auto_increment,
 adopter_id int,
@@ -51,6 +66,8 @@ pet_status varchar(20),
 foreign key (adopter_id) references adopters(adopter_id),
 foreign key (pet_id) references pets(pet_id)
 ); 
+
+#Data added for breeds table
 
 insert into breeds(breed_name, breed_type) values 
 ('Labrodor Retriever', 'Dog'),
@@ -77,6 +94,8 @@ insert into breeds(breed_name, breed_type) values
 ('Lovebird', 'Bird'),
 ('Rabbit White', 'Rabbit');
 
+#Data added for pets table
+
 insert into pets(pet_name, breed_id, age, gender, health_status, adoption_status) values
  ('Max', 1, 2, 'Male', 'Healthy', 'Available'),
  ('Bella', 2, 3, 'Female', 'Vaccinated', 'Adopted'),
@@ -102,6 +121,8 @@ insert into pets(pet_name, breed_id, age, gender, health_status, adoption_status
  ('Ruby', 22, 1, 'Female', 'Minor Allergy', 'Available'),
  ('Snowball', 23, 2, 'Male', 'Healthy', 'Adopted');
 
+#Data added for adopters table
+ 
 insert into adopters (adopter_name, adopter_contact, adopter_address, adopter_date) values
 ('Arjun', '9876543210', 'Chennai, TN', '2024-01-15'),
 ('Priya', '9123456789', 'Bangalore, KA', '2024-01-20'),
@@ -127,6 +148,8 @@ insert into adopters (adopter_name, adopter_contact, adopter_address, adopter_da
 ('Anjali', '9123456098', 'Patna, BR', '2024-03-20'),
 ('Deepak', '9988771122', 'Delhi', '2024-03-22');
 
+#Data added for vets table
+ 
 insert into vets(vet_name, specialization, vet_phone, vet_Email) values
 ('Dr. Kavya', 'Cardiology', '9654321006', 'kavya.b@vetcare.com'), 
 ('Dr. Sutakar', 'Surgery', '9080665031', 'sutakarsj@vetcare.com'),
@@ -152,6 +175,8 @@ insert into vets(vet_name, specialization, vet_phone, vet_Email) values
 ('Dr. Shalini', 'Neurology', '9876543022', 'shalini@vetcare.com'),
 ('Dr. Mohit', 'General Veterinary', '9765432023', 'mohit@vetcare.com');
 
+#Data added for health records table
+ 
 insert into health_records(pet_id, vet_id, visit_date, diagnosis, prescriptions) values
  (1, 1, '2024-01-20', 'General Checkup', 'Vitamins'),
  (2, 2, '2024-01-22', 'Skin Rash', 'Ointment'),
@@ -177,6 +202,8 @@ insert into health_records(pet_id, vet_id, visit_date, diagnosis, prescriptions)
  (22, 22, '2024-03-15', 'Neurological Issue', 'Therapy'),
  (23, 23, '2024-03-18', 'Checkup', 'Vaccination');
 
+#Data added for adoption request table
+ 
 insert into adoption_request (adopter_id, pet_id, pet_status) values
 (1, 2, 'Adopted'),
 (2, 5, 'Adopted'),
