@@ -1,1 +1,1 @@
-pets adoption & veterinary database management system project with 23 data for each table.
+pets adoption & veterinary database management system project with data for each table.
